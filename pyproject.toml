@@ -1,0 +1,28 @@
+[project]
+name = "ai-news"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "NaikNNikhil", email = "219380549+NaikNNikhil@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "docling>=2.156.0",
+    "feedparser>=6.0.14",
+    "markdown>=3.11.4",
+    "markdownify>=1.2.4",
+    "openai>=3.65.0",
+    "psycopg2-binary>=2.9.13",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.1.10",
+    "youtube-transcript-api>=1.2.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
