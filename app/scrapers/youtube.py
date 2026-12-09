@@ -6,6 +6,7 @@ from typing import Optional
 from pydantic import BaseModel
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound
+from youtube_transcript_api.proxies import WebshareProxyConfig
 
 
 class Transcript(BaseModel):
@@ -24,9 +25,22 @@ class ChannelVideo(BaseModel):
 
 class YouTubeScraper:
 
-    def __init__(self):
-        # Create the API object once and reuse it
-        self.transcript_api = YouTubeTranscriptApi()
+    def __init__(
+        self,
+        proxy_username: Optional[str] = None,
+        proxy_password: Optional[str] = None
+    ):
+        if proxy_username and proxy_password:
+            proxy_config = WebshareProxyConfig(
+                proxy_username=proxy_username,
+                proxy_password=proxy_password
+            )
+        else:
+            proxy_config = None
+
+        self.transcript_api = YouTubeTranscriptApi(
+            proxy_config=proxy_config
+        )
 
     def _get_rss_url(self, channel_id: str) -> str:
         return (
