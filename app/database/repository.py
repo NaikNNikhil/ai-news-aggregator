@@ -1,5 +1,6 @@
 
 from app.database.connection import SessionLocal
+from datetime import datetime, timedelta, timezone
 from app.database.models import (
     YouTubeVideo,
     OpenAIArticle,
@@ -252,6 +253,21 @@ def digest_exists(article_id, article_type):
             article_id=article_id,
             article_type=article_type
         ).first() is not None
+
+    finally:
+        db.close()
+
+def get_recent_digests(hours=24):
+    db = SessionLocal()
+
+    try:
+        cutoff_time = datetime.now(timezone.utc) - timedelta(hours=hours)
+
+        return db.query(Digest).filter(
+            Digest.created_at >= cutoff_time
+        ).order_by(
+            Digest.created_at.desc()
+        ).all()
 
     finally:
         db.close()
