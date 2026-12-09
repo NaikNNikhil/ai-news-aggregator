@@ -1,6 +1,9 @@
 
 # User Profile
 
+## Personal Information
+Name: Nikhil
+
 ## Background
 I am a final-year B.Tech Software Engineering student
 interested in building practical, real-world technology
