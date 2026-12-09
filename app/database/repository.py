@@ -18,7 +18,10 @@ def save_youtube_video(video):
             video_id=video.video_id,
             title=video.title,
             url=video.url,
-            published_at=video.published_at
+            channel_id=getattr(video, "channel_id", None),
+            published_at=video.published_at,
+            description=getattr(video, "description", None),
+            transcript=getattr(video, "transcript", None)
         )
 
         db.add(db_video)
@@ -86,7 +89,8 @@ def save_anthropic_article(article):
             url=article.url,
             guid=article.guid,
             published_at=article.published_at,
-            category=article.category
+            category=article.category,
+            markdown=getattr(article, "markdown", None)
         )
 
         db.add(db_article)
@@ -123,5 +127,80 @@ def get_anthropic_articles():
     db = SessionLocal()
     try:
         return db.query(AnthropicArticle).all()
+    finally:
+        db.close()
+
+
+def get_anthropic_articles_without_markdown():
+    db = SessionLocal()
+
+    try:
+        return db.query(AnthropicArticle).filter(
+            AnthropicArticle.markdown.is_(None)
+        ).all()
+    finally:
+        db.close()
+
+
+def update_anthropic_article_markdown(article_id: int, markdown: str):
+    db = SessionLocal()
+
+    try:
+        article = db.query(AnthropicArticle).filter_by(
+            id=article_id
+        ).first()
+
+        if article:
+            article.markdown = markdown
+            db.commit()
+            return article
+
+        return None
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+        db.close()
+
+
+def get_youtube_videos_without_transcript():
+    db = SessionLocal()
+
+    try:
+        return db.query(YouTubeVideo).filter(
+            YouTubeVideo.transcript.is_(None),
+            YouTubeVideo.transcript_unavailable.is_(False)
+        ).all()
+    finally:
+        db.close()
+
+
+def update_youtube_video_transcript(
+    video_id: str,
+    transcript: str = None,
+    unavailable: bool = False
+):
+    db = SessionLocal()
+
+    try:
+        video = db.query(YouTubeVideo).filter_by(
+            video_id=video_id
+        ).first()
+
+        if video:
+            video.transcript = transcript
+            video.transcript_unavailable = unavailable
+
+            db.commit()
+            return video
+
+        return None
+
+    except Exception:
+        db.rollback()
+        raise
+
     finally:
         db.close()

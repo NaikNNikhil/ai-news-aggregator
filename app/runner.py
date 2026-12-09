@@ -23,7 +23,7 @@ def run_pipeline():
 
     # Fetch YouTube videos
     for channel_id in YOUTUBE_CHANNELS:
-        videos = youtube_scraper.get_latest_videos(
+        videos = youtube_scraper.scrape_channel(
             channel_id=channel_id,
             hours=LOOKBACK_HOURS
         )

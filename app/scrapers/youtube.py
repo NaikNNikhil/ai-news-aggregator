@@ -14,6 +14,7 @@ class Transcript(BaseModel):
 
 class ChannelVideo(BaseModel):
     video_id: str
+    channel_id: str
     title: str
     url: str
     published_at: datetime
@@ -97,6 +98,7 @@ class YouTubeScraper:
                 videos.append(
                     ChannelVideo(
                         video_id=video_id,
+                        channel_id=channel_id,
                         title=entry.title,
                         url=entry.link,
                         published_at=published_time,
