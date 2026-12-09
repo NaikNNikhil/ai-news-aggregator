@@ -1,7 +1,11 @@
 
 from app.database.connection import SessionLocal
-from app.database.models import YouTubeVideo, OpenAIArticle, AnthropicArticle
-
+from app.database.models import (
+    YouTubeVideo,
+    OpenAIArticle,
+    AnthropicArticle,
+    Digest,
+)
 
 def save_youtube_video(video):
     db = SessionLocal()
@@ -201,6 +205,53 @@ def update_youtube_video_transcript(
     except Exception:
         db.rollback()
         raise
+
+    finally:
+        db.close()
+
+
+def save_digest(article_id, article_type, url, title, summary):
+    db = SessionLocal()
+
+    try:
+        existing = db.query(Digest).filter_by(
+            article_id=article_id,
+            article_type=article_type
+        ).first()
+
+        if existing:
+            return existing
+
+        digest = Digest(
+            article_id=article_id,
+            article_type=article_type,
+            url=url,
+            title=title,
+            summary=summary
+        )
+
+        db.add(digest)
+        db.commit()
+        db.refresh(digest)
+
+        return digest
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+        db.close()
+
+
+def digest_exists(article_id, article_type):
+    db = SessionLocal()
+
+    try:
+        return db.query(Digest).filter_by(
+            article_id=article_id,
+            article_type=article_type
+        ).first() is not None
 
     finally:
         db.close()

@@ -1,7 +1,11 @@
 
 from app.database.connection import engine, Base
-from app.database.models import YouTubeVideo, OpenAIArticle, AnthropicArticle
-
+from app.database.models import (
+    YouTubeVideo,
+    OpenAIArticle,
+    AnthropicArticle,
+    Digest,
+)
 
 def create_tables():
     Base.metadata.create_all(bind=engine)
