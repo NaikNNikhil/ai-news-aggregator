@@ -36,8 +36,8 @@ def curate_digests(digests, user_profile):
                     "Evaluate each news digest against the user's profile. "
                     "Assign a relevance score from 0 to 100. "
                     "Provide a brief explanation for each score. "
-                    "Return every supplied article, ordered from highest "
-                    "to lowest relevance. Preserve the original article "
+                    "Return only the top 10 most relevant articles, ordered "
+                    "from highest to lowest relevance. "                    "to lowest relevance. Preserve the original article "
                     "ID, article type, title, and URL exactly. "
                     "Never invent articles or metadata."
                 )

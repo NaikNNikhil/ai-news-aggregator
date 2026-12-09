@@ -51,8 +51,9 @@ def process_curator(hours=24):
     print("=" * 70)
     print("PERSONALIZED AI NEWS RANKING")
     print("=" * 70)
+    top_articles = result.ranked_articles[:10]
 
-    for rank, article in enumerate(result.ranked_articles, start=1):
+    for rank, article in enumerate(top_articles, start=1):
         print(f"\nRank: {rank}")
         print(f"Title: {article.title}")
         print(f"Source: {article.article_type}")
@@ -62,12 +63,10 @@ def process_curator(hours=24):
         print("-" * 70)
 
     print(
-        f"\nTotal articles curated: {len(result.ranked_articles)}"
+        f"\nTotal articles curated: {len(top_articles)}"
     )
 
     return result
 
-
 if __name__ == "__main__":
     process_curator()
-
